@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Salesforce Lifecycle Center Plus",
+  "version": "0.8.12",
+  "description": "See what is deploying or stalled in Salesforce Lifecycle Center, who committed, and prepare work items for promotion.",
+  "permissions": ["cookies", "storage"],
+  "host_permissions": ["https://*.my.salesforce.com/*", "https://*.lightning.force.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "options.html", "default_title": "Lifecycle Center Plus settings", "default_icon": { "48": "icon48.png", "128": "icon128.png" } },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "content_scripts": [
+    {
+      "matches": ["https://*.lightning.force.com/*", "https://*.my.salesforce.com/*"],
+      "js": ["settings.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "48": "icon48.png", "128": "icon128.png" }
+}

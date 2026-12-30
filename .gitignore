@@ -1,0 +1,49 @@
+# Local working folder: notes, scratch files, test output, built packages.
+# Everything in here stays on this machine.
+.local/
+
+# Built packages. The .pem is the private signing key that "Pack extension" writes.
+*.zip
+*.crx
+*.pem
+dist/
+
+# Markdown is ignored by default, so agent instructions and loose notes are never published.
+# A new public document has to be allowed here explicitly.
+*.md
+!/README.md
+!/PRIVACY.md
+!/SECURITY.md
+!/CHANGELOG.md
+!/LICENSE.md
+!/chrome-web-store/**/*.md
+!/.github/**/*.md
+
+# Agent and assistant files
+.claude/
+.cursor/
+.cursorrules
+.aider*
+.mcp.json
+.github/copilot-instructions.md
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Dependencies and test output
+node_modules/
+test-results/
+playwright-report/
+playwright/.cache/
+*.log
+
+# Editor and OS
+.vscode/
+.idea/
+*.bak
+*.orig
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,55 @@
+/* Older closed work items in lists. A stylesheet, because Salesforce resets the style attribute of its rows. */
+tr[data-uxplus-hidden] { display: none !important; }
+
+/* The setting Hide Agentforce. */
+[data-uxplus-agentforce] { display: none !important; }
+
+/* Pipeline cards: let the work item line use the full width, so the Stalled badge sits on the right. */
+.card-content > .slds-grid > .slds-grid:has([data-uxplus="stalled"]) { flex: 1 1 auto; min-width: 0; }
+.card-content > .slds-grid > .slds-grid:has([data-uxplus="stalled"]) + .slds-grid { margin-left: 8px; }
+
+/* Prepare and Ready to Promote: on the right, next to the Stalled badge if there is one. */
+:is([data-uxplus="prepare"], [data-uxplus="ready"]) { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px; line-height: 18px; white-space: nowrap; }
+[data-uxplus="stalled"] ~ :is([data-uxplus="prepare"], [data-uxplus="ready"]) { margin-left: 8px; }
+:is([data-uxplus="prepare"], [data-uxplus="ready"]) button { padding: 0; border: 0; background: none; color: var(--lwc-brandAccessible, #0176d3); font: inherit; line-height: 18px; cursor: pointer; }
+:is([data-uxplus="prepare"], [data-uxplus="ready"]) button:hover:enabled { text-decoration: underline; }
+:is([data-uxplus="prepare"], [data-uxplus="ready"]) button:disabled { color: #939393; cursor: default; }
+:is([data-uxplus="prepare"], [data-uxplus="ready"]) .slds-spinner { position: relative; top: 0; left: 0; z-index: 0; transform: rotate(90deg); }
+:is([data-uxplus="prepare-error"], [data-uxplus="ready-error"]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 12px; line-height: 1.4; color: #ba0517; overflow-wrap: anywhere; }
+
+/* Link to the pull request, right after the number. */
+[data-uxplus="git"] { flex: none; display: inline-flex; align-self: center; margin: 0 auto 0 8px; color: #5c5c5c; }
+[data-uxplus="git"]:hover, [data-uxplus="git"]:focus-visible { color: var(--lwc-brandAccessible, #0176d3); }
+a:has(+ [data-uxplus="git"]) { margin-right: 0 !important; }
+
+/* The line in the In Review block already has space between its parts. */
+[data-uxplus="review"] a[data-id] { flex: none; white-space: nowrap; }
+[data-uxplus="review"] [data-uxplus-row] > :first-child { gap: 6px !important; }
+[data-uxplus="review"] [data-uxplus="edit"] { margin-left: -2px; }
+[data-uxplus="review"] img { flex: none; }
+[data-uxplus="review"] [data-uxplus-row]:has([data-done]) [data-uxplus="stalled"] { display: none !important; }
+[data-uxplus="review"] [data-uxplus="stalled"] { padding: 0 6px !important; }
+[data-uxplus="review"] [data-uxplus="git"] { margin-left: 0; }
+[data-uxplus="review"] [data-uxplus="stalled"] ~ [data-uxplus="ready"]:not([data-done]) { margin-left: 0; }
+
+[data-uxplus="git-column"] svg { flex: none; margin-right: 4px; vertical-align: -2px; }
+
+/* Edit a title: the pencil shows on hover and with the keyboard. */
+[data-uxplus="edit"] { flex: none; display: inline-flex; margin: 0 auto 0 4px; padding: 2px; border: 0; background: none; color: #5c5c5c; cursor: pointer; opacity: 0; }
+[data-uxplus="edit"]:hover { color: var(--lwc-brandAccessible, #0176d3); }
+[data-uxplus="edit"]:focus-visible, .pipeline-work-item-card .slds-col:hover [data-uxplus="edit"], [data-uxplus-row]:hover [data-uxplus="edit"],
+.pipeline-work-item-card:not(:has(.slds-col)):hover [data-uxplus="edit"] { opacity: 1; }
+a:has(+ [data-uxplus="edit"]) { margin-right: 0 !important; }
+[data-uxplus-editing] { display: none !important; }
+[data-uxplus="editor"] input { box-sizing: border-box; width: 100%; padding: 2px 6px; border: 1px solid #747474; border-radius: 4px; background: #fff; color: #181818; font: inherit; font-size: 13px; line-height: 20px; }
+[data-uxplus="editor"] input:focus { outline: 2px solid var(--lwc-brandAccessible, #0176d3); outline-offset: -1px; }
+[data-uxplus="editor"] input:disabled { background: #f3f3f3; color: #5c5c5c; }
+[data-uxplus="editor"] div { margin-top: 2px; font-size: 12px; line-height: 1.4; color: #ba0517; white-space: normal; overflow-wrap: anywhere; }
+
+/* Kanban cards: next to the profile picture. */
+.work-item-kanban-card [data-uxplus="stalled"] { margin-right: 8px; }
+
+/* Lists: on the right of the cell. The text gets less room, so it is cut off earlier and never covered. */
+:is(td, th):has(> [data-uxplus="stalled"]) { position: relative; }
+:is(td, th):has(> [data-uxplus="stalled"]) > :first-child { box-sizing: border-box; padding-right: 96px; }
+:is(td, th) > [data-uxplus="stalled"] { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }

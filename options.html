@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Salesforce Lifecycle Center Plus</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<header>
+  <img src="icon48.png" alt="" width="28" height="28">
+  <h1>Lifecycle Center Plus</h1>
+  <span id="status" role="status"></span>
+</header>
+
+<form id="form">
+  <fieldset>
+    <legend>Promotions to show</legend>
+    <div class="card cols">
+      <label class="row">
+        <input type="radio" name="promotions" value="days">
+        <span class="text">Last two days, with Show older</span>
+      </label>
+      <label class="row">
+        <input type="radio" name="promotions" value="latest">
+        <span class="text">Latest Promotions (Salesforce)</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Display</legend>
+    <div class="card cols">
+      <label class="row" title="Block below Approved Work Items">
+        <span class="text">Show In Review items</span>
+        <input type="checkbox" class="switch" id="showInReview">
+      </label>
+      <label class="row" title="GitHub icon in the pipeline and a Pull Request column on the work item page">
+        <span class="text">Show links to pull requests</span>
+        <input type="checkbox" class="switch" id="showGit">
+      </label>
+      <label class="row">
+        <span class="text">Edit titles in the pipeline</span>
+        <input type="checkbox" class="switch" id="editTitles">
+      </label>
+      <label class="row" title="Copies the numbers and titles of one day. Only with the last two days.">
+        <span class="text">Show Copy list for promotions</span>
+        <input type="checkbox" class="switch" id="showCopy">
+      </label>
+      <label class="row" title="In lists of work items">
+        <span class="text">Hide items closed over 2 days ago</span>
+        <input type="checkbox" class="switch" id="hideClosed">
+      </label>
+      <label class="row" title="Agentforce Vibes Org and the Resolve Using Agentforce button">
+        <span class="text">Hide Agentforce</span>
+        <input type="checkbox" class="switch" id="hideAgentforce">
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Deployment</legend>
+    <div class="card cols">
+      <label class="row" title="On the work items in the In Review block">
+        <span class="text">Show Ready to Promote button</span>
+        <input type="checkbox" class="switch" id="showReady">
+      </label>
+      <label class="row" title="On the work items in the stage before the last one. Preparing creates a branch and a pull request; it does not deploy.">
+        <span class="text">Show Prepare button</span>
+        <input type="checkbox" class="switch" id="showPrepare">
+      </label>
+      <label class="row" title="Promotions to the last stage of the pipeline. Chosen when Promotion Options opens; you can still choose something else there.">
+        <span class="text">Production tests</span>
+        <select id="testsLast">
+          <option value="Default">No tests (default)</option>
+          <option value="RunLocalTests">Local tests</option>
+          <option value="RunAllTestsInOrg">All tests</option>
+          <option value="RunSpecifiedTests">Specified tests</option>
+          <option value="RunRelevantTests">Relevant tests (Beta)</option>
+        </select>
+      </label>
+      <label class="row" title="Promotions to the stages before the last one. Chosen when Promotion Options opens; you can still choose something else there.">
+        <span class="text">Other stage tests</span>
+        <select id="testsOther">
+          <option value="Default">No tests (default)</option>
+          <option value="RunLocalTests">Local tests</option>
+          <option value="RunAllTestsInOrg">All tests</option>
+          <option value="RunSpecifiedTests">Specified tests</option>
+          <option value="RunRelevantTests">Relevant tests (Beta)</option>
+        </select>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Stalled</legend>
+    <div class="card">
+      <label class="row" title="The badge turns red at twice the limit">
+        <span class="text">Show stalled notices after (empty = off)</span>
+        <input type="checkbox" class="switch" id="showStalled" aria-controls="stalled">
+      </label>
+      <fieldset id="stalled" class="grid" aria-label="Stalled after">
+        <label>New<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" data-limit="NEW"><i>hours</i></span></label>
+        <label>In Progress<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" data-limit="IN_PROGRESS"><i>hours</i></span></label>
+        <label>In Review<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" data-limit="IN_REVIEW"><i>hours</i></span></label>
+        <label>Merge Conflict<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" data-limit="MERGE_CONFLICT"><i>hours</i></span></label>
+        <label>Ready to Promote<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" data-limit="READY_TO_PROMOTE"><i>hours</i></span></label>
+        <label>Promoted<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" data-limit="PROMOTED"><i>hours</i></span></label>
+        <label>Deployment<span class="field"><input type="number" min="1" max="9999" step="1" placeholder="Off" id="deployMinutes"><i>minutes</i></span></label>
+        <label>Skip weekends<input type="checkbox" class="switch" id="skipWeekends"></label>
+      </fieldset>
+    </div>
+  </fieldset>
+
+  <button type="button" id="reset">Restore defaults</button>
+</form>
+<script src="settings.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
